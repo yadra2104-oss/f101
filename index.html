@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Онлайн-заняття • Перекладина. Акробатика. Гнучкість | Медколедж</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Golos+Text:wght@400;500;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171a1f; --paper:#f6f6f1; --card:#ffffff;
+  --orange:#ff6a2b; --blue:#2f6bff; --red:#e8442e; --green:#12a05f;
+  --purple:#7a4fff; --amber:#f5a300; --teal:#0d9aa7;
+  --shadow:5px 5px 0 rgba(23,26,31,.9);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Golos Text',sans-serif; color:var(--ink); background:
+   radial-gradient(900px 500px at 95% -5%, rgba(47,107,255,.07), transparent 60%),
+   radial-gradient(800px 600px at -10% 35%, rgba(255,106,43,.08), transparent 60%),
+   repeating-linear-gradient(90deg, transparent 0 79px, rgba(23,26,31,.028) 79px 80px),
+   var(--paper);
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+img,svg{max-width:100%;display:block}
+::selection{background:#ffd23f}
+
+/* ── ТИКЕР ─────────────────────────── */
+.tick{background:var(--ink);color:#fff;overflow:hidden;border-bottom:2px solid var(--ink)}
+.tick-track{display:flex;width:max-content;white-space:nowrap;animation:tick 26s linear infinite;padding:.45rem 0;font-family:'Unbounded';font-size:.72rem;letter-spacing:.14em;font-weight:600}
+.tick-track span{padding:0 1.4rem}
+.tick-track em{font-style:normal;color:#ffd23f}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ── ХЕДЕР ─────────────────────────── */
+.hero{padding:56px 0 46px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:center}
+.kicker{display:inline-flex;gap:.6rem;align-items:center;font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:.4rem .9rem;border-radius:9px;margin-bottom:20px}
+.kicker .live{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+h1{font-family:'Unbounded';font-weight:900;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1.08;letter-spacing:-.01em}
+h1 .ln{display:block;position:relative;z-index:1}
+h1 .ln::after{content:'';position:absolute;left:-6px;right:-4px;bottom:.06em;height:.34em;background:var(--c);opacity:.22;z-index:-1;transform:skew(-10deg)}
+.hero-sub{margin:20px 0 22px;font-size:1.06rem;line-height:1.6;max-width:56ch;color:#3c4048}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:26px}
+.chip{border:2px solid var(--ink);background:#fff;padding:.34rem .85rem;border-radius:999px;font-weight:600;box-shadow:2px 2px 0 var(--ink);font-size:.84rem}
+.chip b{color:var(--blue)}
+.btn{display:inline-flex;gap:.55rem;align-items:center;border:2px solid var(--ink);padding:.85rem 1.35rem;border-radius:13px;font-weight:800;font-size:.98rem;background:#fff;box-shadow:4px 4px 0 var(--ink);transition:.15s;cursor:pointer;text-decoration:none;color:var(--ink);font-family:'Golos Text'}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-solid{background:var(--ink);color:#fff}
+.btn-solid:hover{background:#000}
+.btn-ghost{background:#fff7ef;border-color:var(--orange);box-shadow:4px 4px 0 var(--orange)}
+.hero-cta{display:flex;gap:.9rem;flex-wrap:wrap}
+.hero-card{background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 rgba(23,26,31,.15);padding:14px;position:relative;transform:rotate(1.2deg)}
+.hero-card .stamp{position:absolute;top:-14px;right:18px;background:var(--orange);color:#fff;border:2px solid var(--ink);border-radius:10px;font-family:'Unbounded';font-size:.68rem;font-weight:800;padding:.35rem .7rem;transform:rotate(4deg);box-shadow:3px 3px 0 var(--ink)}
+#heroFig{transform-origin:160px 48px;animation:swing 3.6s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+.hero-stats{display:flex;gap:0;margin-top:30px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow);width:max-content;max-width:100%;flex-wrap:wrap}
+.hstat{padding:.8rem 1.4rem;border-right:2px solid var(--ink)}
+.hstat:last-child{border-right:0}
+.hstat b{font-family:'Unbounded';font-size:1.4rem;display:block}
+.hstat span{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#6a6f78}
+
+/* ── НАВІГАЦІЯ ─────────────────────── */
+.navbar{position:sticky;top:0;z-index:60;background:#fff;border-bottom:2px solid var(--ink)}
+.nav-in{display:flex;gap:.35rem;overflow-x:auto;padding:.55rem 20px;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.navlink{white-space:nowrap;display:flex;gap:.45rem;align-items:center;padding:.42rem .85rem;border-radius:999px;border:2px solid transparent;font-weight:600;font-size:.88rem;color:#565b64;text-decoration:none;transition:.15s}
+.navlink .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;border:1.5px solid var(--ink)}
+.navlink:hover{color:var(--ink)}
+.navlink.active{border-color:var(--ink);background:#fff;box-shadow:2px 2px 0 var(--ink);color:var(--ink)}
+.pbar{position:absolute;left:0;bottom:-2px;height:4px;width:0%;background:linear-gradient(90deg,var(--orange),var(--blue),var(--green));transition:width .4s;border-radius:0 4px 4px 0;z-index:2}
+.nav-wrap{max-width:1180px;margin:0 auto;position:relative}
+
+/* ── СЕКЦІЇ ────────────────────────── */
+.phase{scroll-margin-top:86px;padding:64px 0}
+.tag{display:inline-block;background:var(--ac);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:.22rem .7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;box-shadow:3px 3px 0 var(--ink);margin-bottom:.9rem}
+.phase-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.phase-num{font-family:'Unbounded';font-weight:900;font-size:clamp(2.4rem,5.5vw,4rem);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--ac)}
+.phase h2{font-family:'Unbounded';font-weight:800;font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.1}
+.phase-rule{border:0;border-top:3px dashed color-mix(in srgb,var(--ac) 55%, white);margin:20px 0 30px}
+.lead{font-size:1.05rem;line-height:1.65;max-width:70ch;color:#33373f;margin-bottom:26px}
+.lead b{background:linear-gradient(transparent 60%,rgba(255,210,63,.8) 0)}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:15px;box-shadow:var(--shadow);padding:1.4rem}
+h3.card-t{font-family:'Unbounded';font-size:1.05rem;margin-bottom:.8rem;display:flex;gap:.5rem;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+/* розкриваються при скролі */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:none}
+
+/* ── ВІДЕО-КАРТКИ ──────────────────── */
+.vid{display:flex;gap:1.1rem;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:15px;padding:.9rem;box-shadow:6px 6px 0 var(--ac,var(--ink));text-decoration:none;color:inherit;transition:.18s;margin-top:22px}
+.vid:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ac,var(--ink))}
+.vid-thumb{flex:none;width:160px;aspect-ratio:16/9;border-radius:11px;background:repeating-linear-gradient(135deg,#20242b 0 12px,#2b303a 12px 24px);display:grid;place-items:center;position:relative;border:2px solid var(--ink)}
+.vid-thumb .play{width:44px;height:44px;border-radius:50%;background:#ff0033;border:2px solid #fff;display:grid;place-items:center;color:#fff;font-size:.95rem;box-shadow:0 6px 16px rgba(255,0,51,.45);transition:.2s}
+.vid:hover .play{transform:scale(1.12)}
+.vid-thumb .dur{position:absolute;right:6px;bottom:6px;background:#000;color:#fff;font-family:'JetBrains Mono';font-size:.68rem;padding:.1rem .4rem;border-radius:5px}
+.vid-title{font-weight:800;margin-bottom:.2rem}
+.vid-sub{font-size:.86rem;color:#5c616a;line-height:1.45}
+.vid-go{margin-left:auto;flex:none;font-family:'Unbounded';font-size:.72rem;background:#fff3e6;border:2px solid var(--ink);border-radius:9px;padding:.45rem .6rem;box-shadow:2px 2px 0 var(--ink)}
+
+/* ── РОЗМИНКА ──────────────────────── */
+.wrow{display:flex;align-items:center;gap:.9rem;padding:.7rem .85rem;border:2px solid #e4e4dc;border-radius:12px;background:#fff;cursor:pointer;transition:.15s;margin-bottom:.55rem;user-select:none}
+.wrow:hover{border-color:var(--ink);transform:translateX(3px)}
+.wrow .box{width:24px;height:24px;border:2px solid var(--ink);border-radius:7px;flex:none;display:grid;place-items:center;background:#fff;font-weight:900;color:#fff;transition:.15s}
+.wrow.done{border-color:var(--orange);background:#fff8f2}
+.wrow.done .box{background:var(--orange)}
+.wrow.done .box::after{content:'✓'}
+.wrow.done .wname{text-decoration:line-through;opacity:.55}
+.wicon{font-size:1.25rem;flex:none}
+.wname{font-weight:600}
+.dur{margin-left:auto;flex:none;font-family:'JetBrains Mono';background:#fff7ef;border:2px solid var(--orange);color:#b34a12;border-radius:8px;padding:.15rem .55rem;font-size:.8rem;font-weight:700}
+.wsum{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:13px;padding:.9rem 1.2rem;margin-top:1rem;font-family:'Unbounded';font-size:.85rem}
+.wsum b{color:#ffd23f}
+
+/* ── ПЕРЕЛАДИНА ────────────────────── */
+.pose-btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.pose-btn{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:.5rem .9rem;font-weight:700;cursor:pointer;font-family:'Golos Text';box-shadow:2px 2px 0 var(--ink);transition:.15s}
+.pose-btn:hover{transform:translateY(-2px)}
+.pose-btn.active{background:var(--blue);color:#fff}
+.pose-cap{margin-top:.9rem;font-size:.92rem;line-height:1.55;background:#eef3ff;border:2px dashed var(--blue);border-radius:10px;padding:.7rem .9rem;min-height:70px}
+.pose-g{transition:opacity .35s}
+.flips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.flip{perspective:1000px;cursor:pointer;height:200px}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:14px;padding:1.1rem;box-shadow:4px 4px 0 rgba(23,26,31,.85);display:flex;flex-direction:column;justify-content:center;gap:.5rem;text-align:center}
+.flip-front{background:#fff}
+.flip-back{background:var(--ink);color:#fff;transform:rotateY(180deg);font-size:.9rem;line-height:1.5}
+.flip-front .fi{font-size:2rem}
+.flip-front b{font-family:'Unbounded';font-size:.95rem}
+.flip-front small{color:#787d86;font-weight:700;letter-spacing:.08em}
+.acc{border:2px solid var(--ink);border-radius:13px;background:#fff;overflow:hidden;margin-bottom:.8rem;box-shadow:3px 3px 0 rgba(23,26,31,.7)}
+.acc-h{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:0;padding:.9rem 1.1rem;font-family:'Golos Text';font-weight:800;font-size:1rem;cursor:pointer;text-align:left}
+.acc-h .pm{font-family:'Unbounded';font-size:1.1rem;transition:.25s;color:var(--red)}
+.acc.open .pm{transform:rotate(45deg)}
+.acc-b{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.acc-b ul{padding:0 1.1rem 1rem 2.2rem;line-height:1.65;font-size:.95rem}
+.acc-b li{margin-bottom:.3rem}
+.el-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.el-chip{background:#fff;border:2px solid var(--ink);border-radius:9px;padding:.35rem .7rem;font-weight:700;font-size:.86rem;box-shadow:2px 2px 0 rgba(23,26,31,.6)}
+
+/* ── АКРОБАТИКА / ГРА ──────────────── */
+.acro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.acro-card{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:1.1rem;box-shadow:4px 4px 0 rgba(23,26,31,.8);transition:.18s}
+.acro-card:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:6px 8px 0 var(--purple)}
+.acro-card .ai{font-size:1.9rem}
+.acro-card b{font-family:'Unbounded';font-size:.92rem;display:block;margin:.5rem 0 .4rem}
+.acro-card p{font-size:.87rem;line-height:1.5;color:#454a52}
+.acro-card .dose{display:inline-block;margin-top:.6rem;font-family:'JetBrains Mono';font-size:.74rem;background:#f3edff;border:2px solid var(--purple);border-radius:7px;padding:.15rem .5rem;font-weight:700}
+.slots{display:grid;gap:.6rem;margin:1rem 0}
+.slot{border:2px dashed #b9bec7;border-radius:11px;padding:.65rem .9rem;min-height:52px;display:flex;gap:.7rem;align-items:center;background:#fff;font-weight:600;font-size:.92rem;transition:.2s}
+.slot .sn{font-family:'Unbounded';font-weight:800;color:#aab;color:var(--purple);flex:none}
+.slot.ok{border-style:solid;border-color:var(--green);background:#e9f8f0}
+.slot.bad{border-style:solid;border-color:var(--red);background:#fdeeed;animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pool{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem}
+.pbtn{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:.55rem .9rem;font-weight:700;font-size:.88rem;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:.15s;font-family:'Golos Text'}
+.pbtn:hover:not(:disabled){transform:translateY(-2px);background:#fff3e6}
+.pbtn.placed{opacity:.35;pointer-events:none;text-decoration:line-through}
+.game-msg{margin-top:1rem;font-weight:800;font-family:'Unbounded';font-size:.92rem}
+
+/* ── ГНУЧКІСТЬ / ТАЙМЕР ────────────── */
+.type-card{border-top:8px solid var(--ac2)}
+.rules{counter-reset:r;list-style:none;display:grid;gap:.6rem}
+.rules li{counter-increment:r;background:#fff;border:2px solid var(--ink);border-radius:11px;padding:.7rem .9rem .7rem 3rem;position:relative;font-weight:600;box-shadow:3px 3px 0 rgba(23,26,31,.55)}
+.rules li::before{content:counter(r);position:absolute;left:.8rem;top:50%;transform:translateY(-50%);font-family:'Unbounded';font-weight:800;color:#fff;background:var(--green);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.8rem;border:2px solid var(--ink)}
+.timer-wrap{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.ring-box{position:relative;width:190px;height:190px;flex:none}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#e8e8e0;stroke-width:12}
+.ring-fg{fill:none;stroke:var(--green);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+.ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-txt b{font-family:'Unbounded';font-size:2.2rem;display:block}
+.ring-txt span{font-size:.75rem;font-weight:800;letter-spacing:.1em;color:#6a6f78;text-transform:uppercase}
+.ring-box.done .ring-fg{stroke:var(--amber)}
+.t-presets{display:flex;gap:.5rem;margin-bottom:1rem}
+.t-pre{border:2px solid var(--ink);background:#fff;border-radius:9px;padding:.45rem .85rem;font-family:'JetBrains Mono';font-weight:700;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.t-pre.active{background:var(--green);color:#fff}
+.t-note{margin-top:.9rem;font-size:.88rem;background:#e9f8f0;border:2px dashed var(--green);border-radius:10px;padding:.6rem .8rem}
+
+/* ── ЗАМИНКА / ДИХАННЯ ─────────────── */
+.breath-zone{display:flex;gap:2.2rem;align-items:center;flex-wrap:wrap}
+.breath{width:185px;height:185px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe9ff,#2f6bff);border:2px solid var(--ink);display:grid;place-items:center;color:#fff;font-family:'Unbounded';font-weight:800;font-size:1rem;box-shadow:0 12px 34px rgba(47,107,255,.35);transition:transform 4s ease-in-out;flex:none}
+.breath-steps{display:grid;gap:.55rem}
+.bstep{display:flex;gap:.7rem;align-items:center;font-weight:600}
+.bstep i{font-style:normal;font-family:'JetBrains Mono';background:var(--ink);color:#ffd23f;border-radius:7px;padding:.15rem .5rem;font-size:.8rem;font-weight:700}
+.checklist{list-style:none;display:grid;gap:.5rem}
+.checklist li{display:flex;gap:.6rem;align-items:flex-start;line-height:1.5}
+.checklist li::before{content:'✔';flex:none;width:22px;height:22px;background:var(--teal);color:#fff;border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;font-size:.75rem;margin-top:.1rem}
+
+/* ── ПУЛЬС ─────────────────────────── */
+.pulse-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pulse-form label{font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;display:block;margin:.8rem 0 .3rem}
+.pulse-form input{width:100%;border:2px solid var(--ink);border-radius:10px;padding:.6rem .8rem;font-family:'JetBrains Mono';font-weight:700;font-size:1rem;background:#fff}
+.pulse-form input:focus{outline:3px solid #ffd23f}
+.zone-out{margin-top:1rem;border:2px dashed var(--blue);border-radius:11px;padding:.8rem .9rem;font-size:.9rem;line-height:1.6;background:#eef3ff;min-height:96px}
+.pulse-verdict{margin-top:1rem;border-radius:11px;padding:.9rem 1rem;font-weight:700;line-height:1.5;border:2px solid var(--ink);min-height:80px;background:#fff}
+.contra li,.mini-list li{margin-bottom:.45rem;line-height:1.55}
+.contra,.mini-list{padding-left:1.3rem}
+
+/* ── ТЕСТ ──────────────────────────── */
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.q-count{font-family:'Unbounded';font-size:.85rem;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:.5rem .9rem;box-shadow:3px 3px 0 var(--amber)}
+.quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.q{background:#fff;border:2px solid var(--ink);border-radius:15px;padding:1.2rem;box-shadow:5px 5px 0 rgba(23,26,31,.25)}
+.q.missed{border-color:var(--red);animation:shake .4s}
+.q-num{font-family:'Unbounded';font-size:.72rem;background:var(--amber);border:2px solid var(--ink);border-radius:7px;padding:.18rem .55rem;display:inline-block;margin-bottom:.7rem}
+.q-text{font-weight:800;line-height:1.45;margin-bottom:.9rem}
+.opts{display:grid;gap:.5rem}
+.opt{display:flex;gap:.65rem;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid #dcdcd4;border-radius:11px;padding:.65rem .85rem;cursor:pointer;font-weight:500;font-size:.93rem;transition:.15s;font-family:'Golos Text'}
+.opt:hover:not(:disabled){border-color:var(--ink);transform:translateX(3px)}
+.opt .k{flex:none;width:27px;height:27px;border:2px solid currentColor;border-radius:8px;display:grid;place-items:center;font-family:'Unbounded';font-size:.72rem;font-weight:700}
+.opt.sel{border-color:var(--blue);background:#eef3ff;box-shadow:3px 3px 0 var(--blue);font-weight:700}
+.opt.ok{border-color:var(--green);background:#e9f8f0;font-weight:700}
+.opt.bad{border-color:var(--red);background:#fdeeed}
+.why{display:none;margin-top:.8rem;font-size:.86rem;line-height:1.5;background:#fffbea;border-left:4px solid var(--amber);padding:.55rem .75rem;border-radius:0 8px 8px 0}
+.q.answered .why{display:block}
+.quiz-result{display:none;margin-top:1.6rem;text-align:center;background:var(--ink);color:#fff;border-radius:16px;padding:2rem 1.4rem;box-shadow:6px 6px 0 var(--amber)}
+.quiz-result.show{display:block;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+.quiz-result .big{font-family:'Unbounded';font-size:2.6rem;color:#ffd23f}
+.quiz-result .bal{font-family:'Unbounded';font-size:1.1rem;margin:.6rem 0}
+
+/* ── ДЗ ────────────────────────────── */
+.hw-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+.stamp{border:3px dashed var(--red);color:var(--red);border-radius:14px;padding:1rem;font-family:'Unbounded';font-weight:800;text-align:center;transform:rotate(-2deg);background:#fff5f3;line-height:1.5}
+.stamp small{display:block;font-family:'Golos Text';font-weight:600;color:#7a4038;font-size:.8rem;margin-top:.3rem}
+.tbl{width:100%;border-collapse:collapse;background:#fff;font-size:.9rem}
+.tbl th,.tbl td{border:2px solid var(--ink);padding:.55rem .75rem;text-align:left}
+.tbl th{background:#fff7ef;font-family:'Unbounded';font-size:.72rem;letter-spacing:.05em}
+.tbl td:last-child{text-align:center;font-family:'JetBrains Mono';font-weight:700;white-space:nowrap}
+.hw-check{margin-top:1.1rem}
+.ack{margin-top:1.4rem;display:flex;gap:.9rem;align-items:center;flex-wrap:wrap}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.tool{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:.35rem .85rem;font-weight:700;font-size:.85rem;box-shadow:2px 2px 0 rgba(23,26,31,.6)}
+
+/* ── ФУТЕР / РІЗНЕ ─────────────────── */
+footer{background:var(--ink);color:#cfd3da;margin-top:70px;padding:44px 0 90px}
+footer .f-grid{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer h4{font-family:'Unbounded';color:#fff;margin-bottom:.7rem;font-size:.95rem}
+footer p{font-size:.88rem;line-height:1.6;max-width:44ch}
+.ecg{margin-top:1.6rem;height:34px;width:100%;overflow:hidden;opacity:.85}
+.ecg path{fill:none;stroke:#ff5f6d;stroke-width:2.5;stroke-dasharray:600;animation:ecg 4s linear infinite}
+@keyframes ecg{from{stroke-dashoffset:600}to{stroke-dashoffset:-600}}
+.sw{position:fixed;right:16px;bottom:16px;z-index:90;display:flex;gap:.55rem;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:.55rem .8rem;box-shadow:4px 4px 0 var(--ink)}
+.sw .sw-time{font-family:'JetBrains Mono';font-weight:700;font-size:1.15rem;min-width:64px;text-align:center}
+.sw button{border:2px solid var(--ink);background:#fff;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:.95rem;transition:.12s}
+.sw button:hover{background:#ffd23f}
+.sw.min .sw-time,.sw.min .sw-ctl{display:none}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:.8rem 1.3rem;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.mood{display:flex;gap:.7rem;margin-top:1rem}
+.mood button{font-size:1.7rem;border:2px solid var(--ink);background:#fff;border-radius:12px;width:60px;height:60px;cursor:pointer;transition:.15s;box-shadow:3px 3px 0 rgba(23,26,31,.6)}
+.mood button:hover{transform:translateY(-4px) scale(1.08)}
+
+@media(max-width:900px){
+  .hero-grid,.grid2,.quiz-grid,.hw-grid{grid-template-columns:1fr}
+  .flips,.pulse-grid{grid-template-columns:1fr 1fr}
+  .hero-card{transform:none}
+}
+@media(max-width:620px){
+  .flips,.pulse-grid,.grid3{grid-template-columns:1fr}
+  .vid{flex-wrap:wrap}
+  .vid-thumb{width:100%}
+  .hero{padding-top:36px}
+  .hstat{flex:1}
+}
+</style>
+</head>
+<body>
+
+<!-- тикер -->
+<div class="tick"><div class="tick-track" id="ticker">
+  <span>ОНЛАЙН-ЗАНЯТТЯ З ФІЗИЧНОЇ КУЛЬТУРИ <em>●</em> ПЕРЕЛАДИНА <em>●</em> АКРОБАТИКА <em>●</em> ГНУЧКІСТЬ <em>●</em> МЕДИЧНИЙ КОЛЕДЖ <em>●</em> РУХ = ЗДОРОВʼЯ <em>●</em></span>
+  <span>ОНЛАЙН-ЗАНЯТТЯ З ФІЗИЧНОЇ КУЛЬТУРИ <em>●</em> ПЕРЕЛАДИНА <em>●</em> АКРОБАТИКА <em>●</em> ГНУЧКІСТЬ <em>●</em> МЕДИЧНИЙ КОЛЕДЖ <em>●</em> РУХ = ЗДОРОВʼЯ <em>●</em></span>
+</div></div>
+
+<!-- ХЕДЕР -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker"><span class="live"></span> МЕДИЧНИЙ КОЛЕДЖ • ФІЗИЧНЕ ВИХОВАННЯ</div>
+      <h1>
+        <span class="ln" style="--c:var(--orange)">Перекладина.</span>
+        <span class="ln" style="--c:var(--blue)">Елементи акробатики.</span>
+        <span class="ln" style="--c:var(--green)">Розвиток гнучкості.</span>
+      </h1>
+      <p class="hero-sub">Практичне онлайн-заняття: техніка хватів і базові елементи на перекладині, безпечні акробатичні звʼязки та стретчинг. Наприкінці — тест самоперевірки та творче домашнє завдання з інфографікою.</p>
+      <div class="chips">
+        <span class="chip">📅 Вівторок, <b>1 грудня 2026</b></span>
+        <span class="chip">⏱ <b>45 хвилин</b></span>
+        <span class="chip">📍 Онлайн-формат</span>
+        <span class="chip">🩺 Самоконтроль обовʼязковий</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="#rozminka">▶ Почати з розминки</a>
+        <a class="btn" href="#testy">📝 Одразу до тестів</a>
+      </div>
+      <div class="hero-stats rv">
+        <div class="hstat"><b>7</b><span>фаз заняття</span></div>
+        <div class="hstat"><b>10</b><span>питань тесту</span></div>
+        <div class="hstat"><b>1</b><span>інфографіка ДЗ</span></div>
+        <div class="hstat"><b>12</b><span>макс. балів</span></div>
+      </div>
+    </div>
+    <div class="hero-card rv">
+      <div class="stamp">ЗАНЯТТЯ №12</div>
+      <svg viewBox="0 0 320 250" aria-label="Гімнаст на перекладині">
+        <circle cx="160" cy="128" r="112" fill="#fff3e6"/>
+        <circle cx="160" cy="128" r="112" fill="none" stroke="#ffb27a" stroke-width="2" stroke-dasharray="6 8"/>
+        <rect x="58" y="44" width="9" height="170" rx="4" fill="#2b2f36"/>
+        <rect x="253" y="44" width="9" height="170" rx="4" fill="#2b2f36"/>
+        <rect x="42" y="210" width="42" height="8" rx="4" fill="#2b2f36"/>
+        <rect x="237" y="210" width="42" height="8" rx="4" fill="#2b2f36"/>
+        <line x1="52" y1="48" x2="268" y2="48" stroke="#3a3f47" stroke-width="9" stroke-linecap="round"/>
+        <rect x="98" y="222" width="60" height="11" rx="5" fill="#ff6a2b" stroke="#171a1f" stroke-width="2"/>
+        <rect x="162" y="222" width="60" height="11" rx="5" fill="#2f6bff" stroke="#171a1f" stroke-width="2"/>
+        <g id="heroFig" stroke="#171a1f" stroke-width="6" stroke-linecap="round" fill="none">
+          <line x1="150" y1="48" x2="155" y2="74"/>
+          <line x1="170" y1="48" x2="165" y2="74"/>
+          <circle cx="160" cy="84" r="11" fill="#ffd9b8"/>
+          <line x1="160" y1="95" x2="160" y2="146"/>
+          <line x1="160" y1="146" x2="152" y2="190"/>
+          <line x1="160" y1="146" x2="168" y2="190"/>
+        </g>
+        <path d="M120 196 Q160 214 200 196" fill="none" stroke="#b9bec7" stroke-width="2" stroke-dasharray="4 6"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- НАВІГАЦІЯ -->
+<div class="navbar"><div class="nav-wrap">
+  <nav class="nav-in" id="nav">
+    <a class="navlink" href="#start" style="--c:var(--red)"><span class="dot"></span>До старту</a>
+    <a class="navlink" href="#rozminka" style="--c:var(--orange)"><span class="dot"></span>Розминка</a>
+    <a class="navlink" href="#perekladyna" style="--c:var(--blue)"><span class="dot"></span>Перекладина</a>
+    <a class="navlink" href="#akrobatyka" style="--c:var(--purple)"><span class="dot"></span>Акробатика</a>
+    <a class="navlink" href="#hnuchkist" style="--c:var(--green)"><span class="dot"></span>Гнучкість</a>
+    <a class="navlink" href="#zamyinka" style="--c:var(--teal)"><span class="dot"></span>Заминка</a>
+    <a class="navlink" href="#testy" style="--c:var(--amber)"><span class="dot"></span>Тести</a>
+    <a class="navlink" href="#homework" style="--c:var(--red)"><span class="dot"></span>Домашнє завдання</a>
+  </nav>
+  <div class="pbar" id="pbar"></div>
+</div></div>
+
+<main class="wrap">
+
+<!-- ═══ ДО СТАРТУ ═══ -->
+<section class="phase" id="start" style="--ac:var(--red)">
+  <span class="tag">Фаза 0 • Самоконтроль</span>
+  <div class="phase-head"><span class="phase-num">00</span><h2>Перед стартом: виміряй пульс</h2></div>
+  <hr class="phase-rule">
+  <p class="lead rv">Майбутній медик починає заняття з <b>самоконтролю</b>. Порахуй пульс за 15 секунд і помнож на 4 — це твій ЧСС (уд/хв). Заняття дозволяється лише за доброго самопочуття.</p>
+  <div class="pulse-grid">
+    <div class="card rv">
+      <h3 class="card-t">⛔ Коли заняття відкласти</h3>
+      <ul class="contra">
+        <li>Підвищена температура тіла, ознаки ГРВІ</li>
+        <li>Гострий біль будь-якої локалізації</li>
+        <li>Запаморочення, нудота, слабкість</li>
+        <li>Період загострення хронічних захворювань</li>
+        <li>Незагоєні травми, свіжі розтягнення</li>
+      </ul>
+    </div>
+    <div class="card pulse-form rv">
+      <h3 class="card-t">🫀 Цільові зони ЧСС</h3>
+      <label>Твій вік (років)</label>
+      <input type="number" id="age" min="14" max="70" placeholder="Наприклад, 18">
+      <div class="zone-out" id="zoneOut">Введи вік — розрахуємо безпечні зони навантаження за формулою <b>220 − вік</b>.</div>
+    </div>
+    <div class="card pulse-form rv">
+      <h3 class="card-t">🩺 Оцінка пульсу спокою</h3>
+      <label>Пульс зараз (уд/хв)</label>
+      <input type="number" id="pulse" min="30" max="200" placeholder="Наприклад, 72">
+      <div class="pulse-verdict" id="pulseVerdict">Чекаємо на твій замір 👆</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ РОЗМИНКА ═══ -->
+<section class="phase" id="rozminka" style="--ac:var(--orange)">
+  <span class="tag">Фаза 1 • 8–10 хв</span>
+  <div class="phase-head"><span class="phase-num">01</span><h2>Розминка</h2></div>
+  <hr class="phase-rule">
+  <p class="lead rv">Розминка підвищує температуру мʼязів, виділення суглобової рідини та ЧСС — саме тому вона <b>обовʼязкова</b> перед перекладиною й акробатикою. Вмикай відео-приклад і виконуй комплекс разом із ним. Відмічай виконані вправи — лічильник покаже сумарний час.</p>
+
+  <div class="grid2">
+    <div class="rv">
+      <div id="warmList"></div>
+      <div class="wsum"><span>Виконано: <b id="wCount">0/11</b></span><span>Разом: <b id="wTime">00:00</b></span></div>
+    </div>
+    <div>
+      <div class="card rv">
+        <h3 class="card-t">🎬 Відео-приклад розминки</h3>
+        <p style="font-size:.92rem;line-height:1.6;color:#454a52">Обери відео на 8–12 хвилин загальної підготовки та повторюй за тренером. Дотримуйся темпу, не «проскакуй» суглобову частину.</p>
+      </div>
+      <a class="vid rv" href="https://www.youtube.com/results?search_query=розминка+перед+тренуванням+10+хвилин" target="_blank" rel="noopener">
+        <div class="vid-thumb"><span class="play">▶</span><span class="dur">8–12 хв</span></div>
+        <div><div class="vid-title">Розминка перед тренуванням — відкрити добірку в YouTube</div>
+        <div class="vid-sub">Посилання на відео-приклади: загальнорозвивальні вправи, суглобова гімнастика, легкий кардіо-блок.</div></div>
+        <span class="vid-go">YouTube ↗</span>
+      </a>
+      <div class="card rv" style="margin-top:20px;border-left:8px solid var(--orange)">
+        <h3 class="card-t">💡 Порада від фізіології</h3>
+        <p style="font-size:.9rem;line-height:1.6">Якісна розминка піднімає пульс до <b>100–120 уд/хв</b> і зменшує вʼязкість мʼязів — ризик розтягнень падає в рази. Орієнтир: легке відчуття тепла, дихання частішає, але говорити ще можна.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ПЕРЕЛАДИНА ═══ -->
+<section class="phase" id="perekladyna" style="--ac:var(--blue)">
+  <span class="tag">Фаза 2 • Основна частина</span>
+  <div class="phase-head"><span class="phase-num">02</span><h2>Перекладина:хвати та базові елементи</h2></div>
+  <hr class="phase-rule">
+
+  <div class="grid2">
+    <div class="card rv">
+      <h3 class="card-t">🤸 Спробуй: положення у висі</h3>
+      <svg viewBox="0 0 260 200" style="background:#f4f8ff;border-radius:12px;border:2px solid #dbe6ff">
+        <rect x="38" y="26" width="7" height="160" rx="3" fill="#2b2f36"/>
+        <rect x="215" y="26" width="7" height="160" rx="3" fill="#2b2f36"/>
+        <line x1="30" y1="30" x2="230" y2="30" stroke="#3a3f47" stroke-width="7" stroke-linecap="round"/>
+        <rect x="85" y="182" width="90" height="9" rx="4" fill="#2f6bff" opacity=".8"/>
+        <g id="p-vis" class="pose-g" stroke="#171a1f" stroke-width="5" stroke-linecap="round" fill="none">
+          <line x1="122" y1="30" x2="126" y2="52"/><line x1="138" y1="30" x2="134" y2="52"/>
+          <circle cx="130" cy="62" r="9" fill="#ffd9b8"/>
+          <line x1="130" y1="71" x2="130" y2="118"/>
+          <line x1="130" y1="118" x2="125" y2="160"/><line x1="130" y1="118" x2="135" y2="160"/>
+        </g>
+        <g id="p-zig" class="pose-g" style="opacity:0" stroke="#171a1f" stroke-width="5" stroke-linecap="round" fill="none">
+          <line x1="122" y1="30" x2="126" y2="52"/><line x1="138" y1="30" x2="134" y2="52"/>
+          <circle cx="130" cy="62" r="9" fill="#ffd9b8"/>
+          <line x1="130" y1="71" x2="130" y2="112"/>
+          <line x1="130" y1="112" x2="152" y2="122"/><line x1="152" y1="122" x2="147" y2="146"/>
+          <line x1="130" y1="112" x2="150" y2="126"/><line x1="150" y1="126" x2="144" y2="149"/>
+        </g>
+        <g id="p-kut" class="pose-g" style="opacity:0" stroke="#171a1f" stroke-width="5" stroke-linecap="round" fill="none">
+          <line x1="122" y1="30" x2="126" y2="52"/><line x1="138" y1="30" x2="134" y2="52"/>
+          <circle cx="130" cy="62" r="9" fill="#ffd9b8"/>
+          <line x1="130" y1="71" x2="130" y2="115"/>
+          <line x1="130" y1="113" x2="168" y2="112"/><line x1="130" y1="118" x2="168" y2="117"/>
+        </g>
+      </svg>
+      <div class="pose-btns">
+        <button class="pose-btn active" data-pose="vis">Вис</button>
+        <button class="pose-btn" data-pose="zig">Вис зігнувшись</button>
+        <button class="pose-btn" data-pose="kut">Вис кутом</button>
+      </div>
+      <div class="pose-cap" id="poseCap"><b>Вис.</b> Тіло витягнуте, плечі опущені, хват на ширині плечей. Тримаємо 20–30 секунд — це також витягує хребет.</div>
+    </div>
+
+    <div class="rv">
+      <h3 class="card-t" style="margin-bottom:1rem">🖐 Способи хвату — натисни картку</h3>
+      <div class="flips">
+        <div class="flip" tabindex="0"><div class="flip-inner">
+          <div class="flip-face flip-front"><span class="fi">🤚</span><b>Верхній хват</b><small>НАТИСНИ ↻</small></div>
+          <div class="flip-face flip-back">Долоні <b>від себе</b> (пронаний хват). Основний хват для перекладини — найбезпечніший для початківців.</div>
+        </div></div>
+        <div class="flip" tabindex="0"><div class="flip-inner">
+          <div class="flip-face flip-front"><span class="fi">✋</span><b>Нижній хват</b><small>НАТИСНИ ↻</small></div>
+          <div class="flip-face flip-back">Долоні <b>до себе</b> (супінований хват). Більше навантажує біцепс, складніший для плечей.</div>
+        </div></div>
+        <div class="flip" tabindex="0"><div class="flip-inner">
+          <div class="flip-face flip-front"><span class="fi">🙌</span><b>Різнохват</b><small>НАТИСНИ ↻</small></div>
+          <div class="flip-face flip-back">Одна рука верхнім, інша нижнім хватом. Лише для підготовлених — тіло «закручує», потрібна страховка.</div>
+        </div></div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3 class="card-t">🧩 Базові елементи заняття</h3>
+        <div class="el-chips">
+          <span class="el-chip">Вис</span><span class="el-chip">Вис зігнувшись</span><span class="el-chip">Вис кутом</span><span class="el-chip">Підйом переворотом*</span><span class="el-chip">Зіскок</span>
+        </div>
+        <p style="font-size:.82rem;margin-top:.7rem;color:#6a6f78">* підйоми виконуй лише за наявності страхувальника.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:26px">
+    <h3 class="card-t rv">🛡 Безпека на перекладині — розгорни блоки</h3>
+    <div class="rv">
+      <div class="acc"><button class="acc-h">1️⃣ Перед виконанням <span class="pm">+</span></button>
+        <div class="acc-b"><ul>
+          <li>Перевір справність снаряда, надійність кріплень і наявність матів.</li>
+          <li>Долоні мають бути сухими; за потреби — рукавички чи магнезія.</li>
+          <li>Зніми прикраси, годинник; одяг без застібок, що чіпляються.</li>
+          <li>Розминка виконана повністю — без неї до снаряда не підходимо.</li>
+        </ul></div>
+      </div>
+      <div class="acc"><button class="acc-h">2️⃣ Під час виконання <span class="pm">+</span></button>
+        <div class="acc-b"><ul>
+          <li>Починай за командою викладача, страхувальник стоїть поруч.</li>
+          <li>Не розхитуй снаряд і не відпускай руки різко.</li>
+          <li>При болю чи натиранні мозолів — негайно припини та повідоми.</li>
+          <li>Біля снаряда — лише один виконавець.</li>
+        </ul></div>
+      </div>
+      <div class="acc"><button class="acc-h">3️⃣ Зіскок і завершення <span class="pm">+</span></button>
+        <div class="acc-b"><ul>
+          <li>Зіскок — лише на мати, ноги напівзігнуті, приземлення мʼяке.</li>
+          <li>Не зістрибуй після складного елемента без страховки.</li>
+          <li>Оглянь долоні, за потреби оброби мозолі; доповіж про завершення.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <a class="vid rv" href="https://www.youtube.com/results?search_query=вправи+на+перекладині+для+початківців+техніка" target="_blank" rel="noopener">
+    <div class="vid-thumb"><span class="play">▶</span><span class="dur">приклад</span></div>
+    <div><div class="vid-title">Вправи на перекладині для початківців — відео-добірка</div>
+    <div class="vid-sub">Техніка хватів, виси, підготовчі вправи до підйому переворотом.</div></div>
+    <span class="vid-go">YouTube ↗</span>
+  </a>
+</section>
+
+<!-- ═══ АКРОБАТИКА ═══ -->
+<section class="phase" id="akrobatyka" style="--ac:var(--purple)">
+  <span class="tag">Фаза 3 • Килимок</span>
+  <div class="phase-head"><span class="phase-num">03</span><h2>Елементи акробатичних вправ</h2></div>
+  <hr class="phase-rule">
+  <p class="lead rv">Акробатика розвиває <b>координацію, рівновагу та просторову орієнтацію</b>. Працюємо на килимку/маті, без взуття або в чешках. Спершу елементи окремо, потім — звʼязка.</p>
+
+  <div class="acro-grid">
+    <div class="acro-card rv"><span class="ai">🫧</span><b>Групування</b><p>Коліна підтягнуті до грудей, руки обхоплюють гомілки, голова опущена, спина округлена. Основа всіх перекатів.</p><span class="dose">6–8 повторень</span></div>
+    <div class="acro-card rv"><span class="ai">🌀</span><b>Перекати</b><p>Назад і вперед у групуванні. Потилиця підлоги не торкається, рух плавний по круглій спині.</p><span class="dose">6–8 повторень</span></div>
+    <div class="acro-card rv"><span class="ai">🕯️</span><b>Стійка на лопатках</b><p>«Берізка»: опора на лопатки й лікті, таз підтримуємо руками, ноги вгору. Тримай шию вільною.</p><span class="dose">15–20 с × 3</span></div>
+    <div class="acro-card rv"><span class="ai">🌈</span><b>«Міст»</b><p>З положення лежачи долоні біля вух, розгинаємо руки та ноги. Розвиває гнучкість хребта.</p><span class="dose">10–15 с × 3</span></div>
+    <div class="acro-card rv"><span class="ai">⚙️</span><b>«Колесо»</b><p>Бокове обертання через стійку на руках: рука–нога–нога–рука. Вивчати зі страхувальником!</p><span class="dose">4–6 спроб</span></div>
+  </div>
+
+  <div class="card rv" style="margin-top:26px;border-top:8px solid var(--purple)">
+    <h3 class="card-t">🎮 Гра: збери акробатичну звʼязку</h3>
+    <p style="font-size:.93rem;margin-bottom:.6rem">Натискай картки нижче у правильному порядку — заповни всі 5 кроків комбінації «перекати».</p>
+    <div class="slots" id="slots"></div>
+    <div class="pool" id="pool"></div>
+    <div class="game-msg" id="gameMsg"></div>
+    <button class="btn" id="gameReset" style="margin-top:1rem;display:none">🔁 Спробувати ще раз</button>
+  </div>
+
+  <a class="vid rv" href="https://www.youtube.com/results?search_query=акробатика+групування+перекати+для+початківців" target="_blank" rel="noopener">
+    <div class="vid-thumb"><span class="play">▶</span><span class="dur">приклад</span></div>
+    <div><div class="vid-title">Акробатика: групування та перекати — відео-добірка</div>
+    <div class="vid-sub">Розбір техніки базових елементів і типові помилки.</div></div>
+    <span class="vid-go">YouTube ↗</span>
+  </a>
+</section>
+
+<!-- ═══ ГНУЧКІСТЬ ═══ -->
+<section class="phase" id="hnuchkist" style="--ac:var(--green)">
+  <span class="tag">Фаза 4 • Стретчинг</span>
+  <div class="phase-head"><span class="phase-num">04</span><h2>Розвиток гнучкості</h2></div>
+  <hr class="phase-rule">
+  <p class="lead rv">Гнучкість — рухливість суглобів та еластичність мʼязів. Для майбутнього медика це ще й профілактика <b>болі у спині</b> від довгої роботи стоячи чи за документами.</p>
+
+  <div class="grid2">
+    <div class="grid2" style="grid-template-columns:1fr;gap:16px">
+      <div class="card type-card rv" style="--ac2:var(--amber)">
+        <h3 class="card-t">⚡ Динамічна гнучкість</h3>
+        <p style="font-size:.92rem;line-height:1.6">Махи ногами, пружинні нахили, обертання. Виконуємо <b>на початку</b> основної частини, коли мʼязи вже розігріті.</p>
+      </div>
+      <div class="card type-card rv" style="--ac2:var(--green)">
+        <h3 class="card-t">🧘 Статична гнучкість</h3>
+        <p style="font-size:.92rem;line-height:1.6">Утримання пози 20–60 секунд. Найкраще <b>після навантаження</b> і в домашніх комплексах.</p>
+      </div>
+    </div>
+    <div class="card rv">
+      <h3 class="card-t">📋 5 правил безпечного розтягування</h3>
+      <ul class="rules">
+        <li>Розтягуємось лише після розігріву</li>
+        <li>Без різких рухів і без болю</li>
+        <li>Утримуй позу 20–30 секунд, дихай рівно</li>
+        <li>Працюй симетрично — обидва боки тіла</li>
+        <li>Регулярність важливіша за інтенсивність</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card rv" style="margin-top:24px;border-top:8px solid var(--green)">
+    <h3 class="card-t">⏳ Таймер утримання пози</h3>
+    <div class="timer-wrap">
+      <div class="ring-box" id="ringBox">
+        <svg width="190" height="190" viewBox="0 0 160 160">
+          <circle class="ring-bg" cx="80" cy="80" r="64"/>
+          <circle class="ring-fg" id="ringFg" cx="80" cy="80" r="64" stroke-dasharray="402.1" stroke-dashoffset="0"/>
+        </svg>
+        <div class="ring-txt"><div><b id="tLeft">30</b><span>секунд</span></div></div>
+      </div>
+      <div style="flex:1;min-width:240px">
+        <div class="t-presets">
+          <button class="t-pre" data-t="15">15 с</button>
+          <button class="t-pre active" data-t="30">30 с</button>
+          <button class="t-pre" data-t="45">45 с</button>
+        </div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <button class="btn btn-solid" id="tStart">▶ Старт</button>
+          <button class="btn" id="tReset">⟲ Скинути</button>
+        </div>
+        <div class="t-note" id="tNote">Обери час, прийми позу (нахил, «метелик», випад…) і натисни старт. На фініші — зміни сторону тіла.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:22px">
+    <div class="acro-card rv"><span class="ai">🙇</span><b>Нахил вперед</b><p>Стоячи, ноги нарізно. Тягнись животом до стегон, коліна мʼякі.</p><span class="dose">3 × 30 с</span></div>
+    <div class="acro-card rv"><span class="ai">🦋</span><b>«Метелик»</b><p>Сидячи, стопи разом. Пружинно натискай колінами до підлоги.</p><span class="dose">2 × 30 с</span></div>
+    <div class="acro-card rv"><span class="ai">🐈</span><b>«Кішка–верблюд»</b><p>На четвереньках: округлюй і прогинай спину в ритмі дихання.</p><span class="dose">10 циклів</span></div>
+  </div>
+
+  <a class="vid rv" href="https://www.youtube.com/results?search_query=стретчинг+гнучкість+для+початківців+комплекс" target="_blank" rel="noopener">
+    <div class="vid-thumb"><span class="play">▶</span><span class="dur">приклад</span></div>
+    <div><div class="vid-title">Комплекс на гнучкість для початківців — відео-добірка</div>
+    <div class="vid-sub">Статичний стретчинг усього тіла, 10–15 хвилин.</div></div>
+    <span class="vid-go">YouTube ↗</span>
+  </a>
+</section>
+
+<!-- ═══ ЗАМИНКА ═══ -->
+<section class="phase" id="zamyinka" style="--ac:var(--teal)">
+  <span class="tag">Фаза 5 • 5–7 хв</span>
+  <div class="phase-head"><span class="phase-num">05</span><h2>Заминка та відновлення</h2></div>
+  <hr class="phase-rule">
+  <p class="lead rv">Заминка плавно знижує ЧСС, повертає кров від мʼязів до серця і «вмикає» відновлення. <b>Пропускати її не можна</b> — особливо після перекладини, де навантаження на серце помітне.</p>
+
+  <div class="grid2">
+    <div class="card rv">
+      <h3 class="card-t">🫁 Дихальне коло</h3>
+      <div class="breath-zone">
+        <div class="breath" id="breath">ВДИХ</div>
+        <div>
+          <div class="breath-steps">
+            <div class="bstep"><i>4 с</i> Вдих через ніс, живіт роздувається</div>
+            <div class="bstep"><i>2 с</i> Пауза, плечі розслаблені</div>
+            <div class="bstep"><i>6 с</i> Повільний видих через рот</div>
+          </div>
+          <button class="btn" id="breathBtn" style="margin-top:1rem">▶ Запустити дихання</button>
+        </div>
+      </div>
+    </div>
+    <div class="card rv">
+      <h3 class="card-t">✅ Чекліст заминки</h3>
+      <ul class="checklist">
+        <li>Повільна ходьба на місці — 2 хвилини</li>
+        <li>Дихальні вправи — 1 хвилина</li>
+        <li>Статичний стретчинг спини, ніг і плечей — 3 хвилини</li>
+        <li>Вода: 150–200 мл невеликими ковтками</li>
+        <li>Контрольний замір пульсу: за 5–7 хв він має наблизитись до 90–100 уд/хв</li>
+      </ul>
+      <a class="vid rv" style="margin-top:1.2rem" href="https://www.youtube.com/results?search_query=заминка+стретчинг+після+тренування" target="_blank" rel="noopener">
+        <div class="vid-thumb"><span class="play">▶</span><span class="dur">5 хв</span></div>
+        <div><div class="vid-title">Заминка після тренування — відео-добірка</div>
+        <div class="vid-sub">Спокійний стретчинг і відновлення дихання.</div></div>
+        <span class="vid-go">YouTube ↗</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="card rv" style="margin-top:22px;text-align:center">
+    <h3 class="card-t" style="justify-content:center">😌 Як ти почуваєшся після заняття?</h3>
+    <div class="mood" style="justify-content:center">
+      <button data-m="Втомився, але задоволений 💪">😮‍💨</button>
+      <button data-m="Нормально, готовий до тестів 👍">🙂</button>
+      <button data-m="Повен енергії — вогонь! 🔥">🤩</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ТЕСТИ ═══ -->
+<section class="phase" id="testy" style="--ac:var(--amber)">
+  <span class="tag">Фаза 6 • Самоперевірка</span>
+  <div class="phase-head"><span class="phase-num">06</span><h2>Тести: перевір себе</h2></div>
+  <hr class="phase-rule">
+  <p class="lead rv">10 питань за матеріалом заняття. Обери одну відповідь у кожному питанні та натисни «Завершити тест». Результат — за <b>12-бальною шкалою</b>.</p>
+
+  <div class="quiz-top">
+    <div class="q-count">Відповіді: <span id="ansCount">0</span>/10</div>
+    <button class="btn btn-solid" id="quizFinish">🏁 Завершити тест</button>
+  </div>
+  <div class="quiz-grid" id="quizBox"></div>
+
+  <div class="quiz-result" id="quizResult">
+    <div style="font-size:3rem" id="resEmoji">🏆</div>
+    <div class="big"><span id="resScore">0</span> / 10</div>
+    <div class="bal">Оцінка: <span id="resBal">0</span> балів</div>
+    <p id="resMsg" style="max-width:46ch;margin:0 auto;line-height:1.6"></p>
+    <button class="btn" id="quizRetry" style="margin-top:1.2rem">🔁 Пройти ще раз</button>
+  </div>
+</section>
+
+<!-- ═══ ДОМАШНЄ ЗАВДАННЯ ═══ -->
+<section class="phase" id="homework" style="--ac:var(--red)">
+  <span class="tag">Фаза 7 • Обовʼязково</span>
+  <div class="phase-head"><span class="phase-num">07</span><h2>Домашнє завдання: інфографіка</h2></div>
+  <hr class="phase-rule">
+
+  <div class="hw-grid">
+    <div class="card rv">
+      <h3 class="card-t">🎨 Створи інфографіку</h3>
+      <p style="line-height:1.65;font-size:.96rem">На <b>одну з тем заняття</b> (на вибір):</p>
+      <div class="el-chips" style="margin:.7rem 0 1rem">
+        <span class="el-chip">«Мій комплекс вправ на гнучкість»</span>
+        <span class="el-chip">«Безпека на перекладині»</span>
+        <span class="el-chip">«Акробатика: перші кроки»</span>
+        <span class="el-chip">«Рух і здоровʼя спини медика»</span>
+      </div>
+      <p style="line-height:1.65;font-size:.96rem;margin-bottom:.8rem"><b>Обовʼязкові елементи інфографіки:</b></p>
+      <ul class="checklist hw-check" id="hwCheck">
+        <li data-hw>Заголовок і тема роботи</li>
+        <li data-hw>Щонайменше 5 вправ з ілюстраціями/піктограмами</li>
+        <li data-hw>Дозування кожної вправи (час, підходи)</li>
+        <li data-hw>Блок «Безпека і протипоказання»</li>
+        <li data-hw>Щонайменше 2 джерела інформації</li>
+        <li data-hw>Формат: PDF або PNG, орієнтація — плакат А4</li>
+      </ul>
+      <div class="ack">
+        <button class="btn btn-solid" id="ackBtn">✅ Я прочитав(ла) і готовий(а) виконати</button>
+        <span id="ackState" style="font-weight:700;color:#6a6f78"></span>
+      </div>
+    </div>
+
+    <div>
+      <div class="stamp rv">📌 ДЕДЛАЙН: 08 ГРУДНЯ 2026
+        <small>наступне заняття • здача через старосту групи або на пошту викладача</small>
+      </div>
+      <div class="card rv" style="margin-top:18px">
+        <h3 class="card-t">📊 Критерії оцінювання</h3>
+        <table class="tbl">
+          <tr><th>Критерій</th><th>Бали</th></tr>
+          <tr><td>Зміст і повнота (5+ вправ, дозування)</td><td>4</td></tr>
+          <tr><td>Дизайн і читабельність</td><td>3</td></tr>
+          <tr><td>Медична достовірність</td><td>2</td></tr>
+          <tr><td>Креативність</td><td>2</td></tr>
+          <tr><td>Вчасна здача</td><td>1</td></tr>
+          <tr><td><b>Разом</b></td><td><b>12</b></td></tr>
+        </table>
+      </div>
+      <div class="card rv" style="margin-top:18px">
+        <h3 class="card-t">🛠 Інструменти на вибір</h3>
+        <div class="tools">
+          <span class="tool">Canva</span><span class="tool">Piktochart</span><span class="tool">Genially</span><span class="tool">Figma</span><span class="tool">PowerPoint</span><span class="tool">Олівці + фото 🎨</span>
+        </div>
+        <p style="font-size:.86rem;margin-top:.8rem;color:#5c616a">Інфографіка, намальована від руки та сфотографована, теж приймається — головне зміст і охайність.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ФУТЕР -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h4>ФІЗИЧНЕ ВИХОВАННЯ • МЕДИЧНИЙ КОЛЕДЖ</h4>
+        <p>Заняття №12. Перекладина. Елементи акробатичних вправ. Розвиток гнучкості. Виконуй вправи у зручному одязі, у провітреному приміщенні та з урахуванням власного самопочуття.</p>
+      </div>
+      <div>
+        <h4>Памʼятай</h4>
+        <p>Біль — сигнал зупинитись. Регулярні 15–20 хвилин руху щодня дають більше, ніж одне виснажливе тренування на тиждень. Бережи себе! 🤍</p>
+      </div>
+    </div>
+    <svg class="ecg" viewBox="0 0 600 34" preserveAspectRatio="none">
+      <path d="M0 17 H80 L92 17 L100 4 L110 30 L118 17 H200 L212 17 L220 4 L230 30 L238 17 H340 L352 17 L360 4 L370 30 L378 17 H470 L482 17 L490 4 L500 30 L508 17 H600"/>
+    </svg>
+  </div>
+</footer>
+
+<!-- СЕКУНДОМІР -->
+<div class="sw" id="sw">
+  <button id="swToggle" title="Згорнути">⏱</button>
+  <span class="sw-time" id="swTime">00:00</span>
+  <span class="sw-ctl" style="display:flex;gap:.4rem">
+    <button id="swStart">▶</button>
+    <button id="swReset">⟲</button>
+  </span>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- утиліти ---------- */
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3200);}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+/* ---------- прогрес заняття ---------- */
+let warmDone=0, seqDone=false, quizDone=false, hwDone=false;
+const WARM_N=11, TOTAL=WARM_N+3;
+function progress(){
+  const done=warmDone+(seqDone?1:0)+(quizDone?1:0)+(hwDone?1:0);
+  $('#pbar').style.width=(done/TOTAL*100)+'%';
+  if(done===TOTAL) toast('🎉 Заняття повністю виконане! Ти молодець!');
+}
+
+/* ---------- спостерігачі: розкриття + скролшпигун ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    $$('.navlink').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+  }}),{rootMargin:'-35% 0px -55% 0px'});
+$$('.phase').forEach(s=>spy.observe(s));
+
+/* ---------- пульс-калькулятор ---------- */
+$('#age').addEventListener('input',e=>{
+  const a=+e.target.value;
+  if(!a||a<10){$('#zoneOut').innerHTML='Введи вік — розрахуємо безпечні зони навантаження за формулою <b>220 − вік</b>.';return;}
+  const max=220-a;
+  $('#zoneOut').innerHTML=`Максимальна ЧСС: <b>${max} уд/хв</b><br>🟢 Помірна зона (60–75%): <b>${Math.round(max*.6)}–${Math.round(max*.75)}</b><br>🟠 Інтенсивна (75–90%): <b>${Math.round(max*.75)}–${Math.round(max*.9)}</b>`;
+});
+$('#pulse').addEventListener('input',e=>{
+  const p=+e.target.value, v=$('#pulseVerdict');
+  if(!p){v.textContent='Чекаємо на твій замір 👆';return;}
+  if(p<60){v.style.background='#eef3ff';v.innerHTML='💙 Нижче 60 уд/хв. Якщо це не твоя норма — повідоми викладача.';}
+  else if(p<90){v.style.background='#e9f8f0';v.innerHTML='✅ У межах норми (60–89). Можна починати заняття!';}
+  else if(p<110){v.style.background='#fffbea';v.innerHTML='🟡 Підвищений. Відпочинь 5 хвилин і переміряй перед стартом.';}
+  else{v.style.background='#fdeeed';v.innerHTML='🔴 Високий пульс. Сьогодні заняття відклади та звернись до медпрацівника.';}
+});
+
+/* ---------- розминка ---------- */
+const warm=[
+ {i:'🚶',n:'Ходьба на місці з високим підніманням стегна',s:60},
+ {i:'🙆',n:'Нахили та повороти голови (плавно!)',s:30},
+ {i:'🤸',n:'Обертання плечима вперед і назад',s:30},
+ {i:'💪',n:'Кола прямими руками',s:40},
+ {i:'🌪️',n:'Нахили тулуба вліво та вправо',s:40},
+ {i:'🔄',n:'Обертання тазом',s:40},
+ {i:'🦵',n:'Махи ногами вперед і в сторони',s:60},
+ {i:'🏋️',n:'Присідання, руки вперед',s:40},
+ {i:'🤾',n:'Випади вперед із пружиненням',s:40},
+ {i:'⚙️',n:'Суглобова гімнастика: запʼястя, коліна, гомілковостоп',s:60},
+ {i:'⭐',n:'Стрибки «Jumping Jacks»',s:30}
+];
+const wl=$('#warmList');
+warm.forEach((w,idx)=>{
+  const row=document.createElement('div');
+  row.className='wrow';
+  row.innerHTML=`<span class="box"></span><span class="wicon">${w.i}</span><span class="wname">${w.n}</span><span class="dur">${w.s} с</span>`;
+  row.addEventListener('click',()=>{
+    row.classList.toggle('done');
+    const done=[...wl.children].filter(r=>r.classList.contains('done'));
+    warmDone=done.length;
+    const sum=warm.reduce((a,ww,i)=>a+(done[i]?ww.s:0),0);
+    $('#wCount').textContent=`${warmDone}/${warm.length}`;
+    $('#wTime').textContent=fmt(sum);
+    if(warmDone===warm.length) toast('🔥 Розминка виконана! Переходь до перекладини.');
+    progress();
+  });
+  wl.appendChild(row);
+});
+
+/* ---------- перекладина: пози ---------- */
+const poses={
+ vis:['p-vis','<b>Вис.</b> Тіло витягнуте, плечі опущені, хват на ширині плечей. Тримаємо 20–30 секунд — це також витягує хребет.'],
+ zig:['p-zig','<b>Вис зігнувшись.</b> Ноги зігнуті в тазостегнових і колінних суглобах, підтягнуті до грудей. Тримаємо 10–15 секунд.'],
+ kut:['p-kut','<b>Вис кутом.</b> Прямі ноги підняті до горизонталі. Потужно працюють мʼязи черевного преса. 5–10 секунд.']
+};
+$$('.pose-btn').forEach(b=>b.addEventListener('click',()=>{
+  $$('.pose-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  const [id,cap]=poses[b.dataset.pose];
+  $$('.pose-g').forEach(g=>g.style.opacity=0);
+  document.getElementById(id).style.opacity=1;
+  $('#poseCap').innerHTML=cap;
+}));
+
+/* ---------- перевертати картки ---------- */
+$$('.flip').forEach(f=>{
+  const t=()=>f.classList.toggle('flipped');
+  f.addEventListener('click',t);
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});
+});
+
+/* ---------- акордеон безпеки ---------- */
+$$('.acc-h').forEach(h=>h.addEventListener('click',()=>{
+  const acc=h.parentElement, b=acc.querySelector('.acc-b');
+  const open=acc.classList.contains('open');
+  $$('.acc').forEach(a=>{a.classList.remove('open');a.querySelector('.acc-b').style.maxHeight=null;});
+  if(!open){acc.classList.add('open');b.style.maxHeight=b.scrollHeight+'px';}
+}));
+
+/* ---------- гра: послідовність ---------- */
+const steps=['Вихідне положення: основна стійка','Присід, захоплення гомілок — групування','Перекат назад у групуванні','Перекат вперед у групуванні в присід','Стійка, руки вгору — фініш'];
+let placed=[];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildGame(){
+  placed=[];seqDone=false;
+  $('#gameMsg').textContent='';$('#gameReset').style.display='none';
+  const slots=$('#slots');slots.innerHTML='';
+  steps.forEach((_,i)=>{const d=document.createElement('div');d.className='slot';d.innerHTML=`<span class="sn">${i+1}</span><span class="st" style="color:#aab0ba">— порожньо —</span>`;slots.appendChild(d);});
+  const pool=$('#pool');pool.innerHTML='';
+  shuffle([...steps.keys()]).forEach(i=>{
+    const b=document.createElement('button');b.className='pbtn';b.textContent=steps[i];b.dataset.i=i;
+    b.addEventListener('click',()=>{
+      if(b.classList.contains('placed'))return;
+      const k=placed.length;
+      b.classList.add('placed');placed.push(i);
+      const slot=slots.children[k], st=slot.querySelector('.st');
+      st.textContent=steps[i];st.style.color='inherit';
+      if(placed.length===steps.length)checkGame();
+    });
+    pool.appendChild(b);
+  });
+}
+function checkGame(){
+  let ok=0;
+  [...$('#slots').children].forEach((slot,k)=>{
+    const good=placed[k]===k;
+    slot.classList.add(good?'ok':'bad');ok+=good;
+  });
+  const m=$('#gameMsg');
+  if(ok===steps.length){m.textContent='🏆 Ідеально! Звʼязку зібрано правильно.';m.style.color='var(--green)';seqDone=true;progress();toast('✅ Акробатична звʼязка зібрана!');}
+  else{m.textContent=`✔ Правильних кроків: ${ok} із 5. Зелене — правильно, червоне — помилка. Спробуй ще!`;m.style.color='var(--red)';$('#gameReset').style.display='inline-flex';}
+}
+$('#gameReset').addEventListener('click',buildGame);
+buildGame();
+
+/* ---------- таймер розтяжки ---------- */
+let tTotal=30,tLeft=30,tRun=null;
+const C=402.1;
+function drawT(){$('#tLeft').textContent=Math.ceil(tLeft);$('#ringFg').style.strokeDashoffset=C*(1-tLeft/tTotal);}
+$$('.t-pre').forEach(b=>b.addEventListener('click',()=>{
+  $$('.t-pre').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  tTotal=tLeft=+b.dataset.t;stopT();drawT();
+}));
+function stopT(){clearInterval(tRun);tRun=null;$('#tStart').textContent='▶ Старт';}
+$('#tStart').addEventListener('click',()=>{
+  if(tRun){stopT();return;}
+  if(tLeft<=0)tLeft=tTotal;
+  $('#tStart').textContent='⏸ Пауза';$('#tNote').textContent='Тримай позу, дихай рівно… 💪';
+  tRun=setInterval(()=>{
+    tLeft-=0.1;drawT();
+    if(tLeft<=0){stopT();tLeft=0;drawT();$('#ringBox').classList.add('done');
+      $('#tNote').textContent='🔔 Готово! Плавно вийди з пози, відпочинь 15 с і зміни сторону.';
+      toast('⏳ Час утримання вийшов — зміни сторону!');}
+  },100);
+});
+$('#tReset').addEventListener('click',()=>{stopT();tLeft=tTotal;$('#ringBox').classList.remove('done');$('#tNote').textContent='Обери час, прийми позу (нахил, «метелик», випад…) і натисни старт.';drawT();});
+drawT();
+
+/* ---------- дихальне коло ---------- */
+let bRun=null,bT=null;
+const breathEl=$('#breath');
+function breathCycle(){
+  breathEl.textContent='ВДИХ';breathEl.style.transitionDuration='4s';breathEl.style.transform='scale(1.28)';
+  bT=setTimeout(()=>{
+    breathEl.textContent='ПАУЗА';
+    bT=setTimeout(()=>{
+      breathEl.textContent='ВИДИХ';breathEl.style.transitionDuration='6s';breathEl.style.transform='scale(1)';
+      bT=setTimeout(breathCycle,6000);
+    },2000);
+  },4000);
+}
+$('#breathBtn').addEventListener('click',()=>{
+  if(bRun){clearTimeout(bT);bRun=false;breathEl.textContent='ВДИХ';breathEl.style.transform='scale(1)';$('#breathBtn').textContent='▶ Запустити дихання';}
+  else{bRun=true;$('#breathBtn').textContent='⏹ Зупинити';breathCycle();}
+});
+
+/* ---------- настрій ---------- */
+$$('.mood button').forEach(b=>b.addEventListener('click',()=>{toast('Дякуємо! '+b.dataset.m);}));
+
+/* ---------- тест ---------- */
+const quiz=[
+ {q:'Як називається хват, коли долоні повернуті від себе?',o:['Нижній хват','Верхній хват','Різнохват','Паралельний хват'],a:1,w:'Верхній (пронаний) хват — основний і найбезпечніший на перекладині.'},
+ {q:'З чого обовʼязково починається будь-яке заняття з фізичної культури?',o:['З основних вправ','З вимірювання гнучкості','З розминки','Із заминки'],a:2,w:'Розминка готує серцево-судинну систему, мʼязи та суглоби до навантаження.'},
+ {q:'Оптимальна тривалість утримання пози у статичному розтягуванні:',o:['3–5 секунд','20–30 секунд','3–5 хвилин','10 хвилин'],a:1,w:'20–30 секунд достатньо, щоб мʼяз безпечно адаптувався до розтягнення.'},
+ {q:'Групування — це положення, коли…',o:['Тіло прогнуте назад, руки на поясі','Коліна підтягнуті до грудей, руки обхоплюють гомілки','Ноги прямі, руки вгору','Виконується стійка на руках'],a:1,w:'Округла спина, підтягнуті коліна та щільне групування — основа перекатів.'},
+ {q:'Ознака правильного розтягування:',o:['Сильний біль у мʼязі','Оніміння кінцівки','Відчуття легкого натягу без болю','Тремор мʼязів'],a:2,w:'Біль — сигнал зупинитись! Правильне розтягування дає лише відчуття натягу.'},
+ {q:'Який елемент належить до акробатичних вправ?',o:['Вис на перекладині','Зіскок','Перекат назад у групуванні','Стрибок у довжину'],a:2,w:'Перекати, групування, стійки, «міст» і «колесо» — базова акробатика.'},
+ {q:'Для чого потрібна заминка?',o:['Щоб швидше втомитись','Для поступового зниження навантаження та відновлення','Замість розминки','Щоб підвищити пульс'],a:1,w:'Заминка плавно повертає ЧСС до норми та допомагає організму відновитись.'},
+ {q:'Вправа «берізка» — це…',o:['Стійка на голові','Стійка на лопатках','Міст','Колесо'],a:1,w:'Стійка на лопатках із підтримкою таза руками — класична акробатична вправа.'},
+ {q:'Вправа «ластівка» розвиває передусім…',o:['Вибухову силу ніг','Швидкість реакції','Рівновагу та гнучкість спини','Витривалість'],a:2,w:'Утримання рівноваги на одній нозі з прогнутою спиною — про координацію і гнучкість.'},
+ {q:'Головна умова безпеки при виконанні вправ на перекладині:',o:['Виконувати без розминки для економії часу','Мати та страхувальник біля снаряда','Стрибати на снаряд з розбігу','Виконувати в будь-якому взутті'],a:1,w:'Мати під снарядом і страхувальник — обовʼязкова умова, як і повна розминка.'}
+];
+let answers=Array(quiz.length).fill(null),submitted=false;
+function buildQuiz(){
+  answers=Array(quiz.length).fill(null);submitted=false;
+  $('#quizResult').classList.remove('show');$('#ansCount').textContent='0';
+  const box=$('#quizBox');box.innerHTML='';
+  quiz.forEach((item,qi)=>{
+    const d=document.createElement('div');d.className='q';d.dataset.q=qi;
+    d.innerHTML=`<span class="q-num">Питання ${qi+1}</span><div class="q-text">${item.q}</div>
+      <div class="opts">${item.o.map((o,oi)=>`<button class="opt" data-q="${qi}" data-o="${oi}"><span class="k">${'АБВГ'[oi]}</span>${o}</button>`).join('')}</div>
+      <div class="why">💡 ${item.w}</div>`;
+    box.appendChild(d);
+  });
+  $$('.opt').forEach(b=>b.addEventListener('click',()=>{
+    if(submitted)return;
+    const qi=+b.dataset.q,oi=+b.dataset.o;
+    answers[qi]=oi;
+    b.closest('.q').querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');b.closest('.q').classList.remove('missed');
+    $('#ansCount').textContent=answers.filter(a=>a!==null).length;
+  }));
+}
+$('#quizFinish').addEventListener('click',()=>{
+  if(submitted)return;
+  const miss=answers.map((a,i)=>a===null?i:-1).filter(i=>i>=0);
+  if(miss.length){toast(`⚠ Дай відповіді на всі питання! Залишилось: ${miss.length}`);
+    miss.forEach(i=>{const q=document.querySelector(`.q[data-q="${i}"]`);q.classList.add('missed');});
+    document.querySelector('.q.missed')?.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  submitted=true;quizDone=true;progress();
+  let score=0;
+  quiz.forEach((item,qi)=>{
+    const q=document.querySelector(`.q[data-q="${qi}"]`);q.classList.add('answered');
+    q.querySelectorAll('.opt').forEach((b,oi)=>{
+      b.disabled=true;
+      if(oi===item.a)b.classList.add('ok');
+      else if(oi===answers[qi])b.classList.add('bad');
+    });
+    if(answers[qi]===item.a)score++;
+  });
+  const bal=[1,2,3,4,5,6,7,8,9,11,12][score];
+  let emoji='📚',msg='Переглянь матеріал заняття ще раз і спробуй знову — у тебе вийде!';
+  if(score===10){emoji='🏆';msg='Блискуче! Повне опанування теми. Так тримати!';}
+  else if(score>=8){emoji='🥈';msg='Дуже добре! Лише дрібні прогалини — подивись пояснення під питаннями.';}
+  else if(score>=6){emoji='👍';msg='Непогано, але варто повторити безпеку на перекладині та правила стретчингу.';}
+  $('#resEmoji').textContent=emoji;$('#resScore').textContent=score;
+  $('#resBal').textContent=bal;$('#resMsg').textContent=msg;
+  $('#quizResult').classList.add('show');
+  $('#quizResult').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('#quizRetry').addEventListener('click',()=>{buildQuiz();$('#testy').scrollIntoView({behavior:'smooth'});});
+buildQuiz();
+
+/* ---------- домашнє завдання ---------- */
+$$('#hwCheck li').forEach(li=>{
+  li.style.cursor='pointer';
+  li.addEventListener('click',()=>{
+    li.classList.toggle('done-hw');
+    li.style.opacity=li.classList.contains('done-hw')?'.55':'1';
+    li.style.textDecoration=li.classList.contains('done-hw')?'line-through':'none';
+  });
+});
+$('#ackBtn').addEventListener('click',()=>{
+  hwDone=!hwDone;progress();
+  $('#ackState').textContent=hwDone?'✔ Зараховано! Дедлайн: 08.12.2026':'';
+  $('#ackBtn').textContent=hwDone?'✅ Готово! Чекаю на інфографіку':'✅ Я прочитав(ла) і готовий(а) виконати';
+  if(hwDone)toast('🎨 ДЗ прийнято в роботу. Натхнення з інфографікою!');
+});
+
+/* ---------- секундомір заняття ---------- */
+let swT=0,swRun=null;
+$('#swStart').addEventListener('click',()=>{
+  if(swRun){clearInterval(swRun);swRun=null;$('#swStart').textContent='▶';}
+  else{swRun=setInterval(()=>{swT++;$('#swTime').textContent=fmt(swT);},1000);$('#swStart').textContent='⏸';}
+});
+$('#swReset').addEventListener('click',()=>{clearInterval(swRun);swRun=null;swT=0;$('#swTime').textContent='00:00';$('#swStart').textContent='▶';});
+$('#swToggle').addEventListener('click',()=>$('#sw').classList.toggle('min'));
+</script>
+</body>
+</html>
